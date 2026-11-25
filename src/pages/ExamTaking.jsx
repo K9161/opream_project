@@ -64,6 +64,7 @@ export default function ExamTaking() {
     let active = true;
     async function loadExam() {
       try {
+        // API متصل بالفعل: GET /api/exams/:id. يجب أن يتحقق الخادم من حالة الاختبار ويعيد أسئلة/اختيارات بلا مفاتيح الإجابة، مع expires_at من محاولة الخادم.
         const token = localStorage.getItem("userToken");
         const response = await axios.get(`${API_BASE_URL}/api/exams/${encodeURIComponent(id)}`, {
           headers: token ? { Authorization: `Bearer ${token}` } : {},
@@ -108,6 +109,7 @@ export default function ExamTaking() {
     setError("");
     try {
       const token = localStorage.getItem("userToken");
+      // API متصل بالفعل: POST /api/exams/:id/submit؛ التصحيح والتحقق النهائي من الموعد يجب أن يظلا على الخادم.
       const response = await axios.post(
         `${API_BASE_URL}/api/exams/${encodeURIComponent(id)}/submit`,
         { answers: Object.entries(answers).map(([questionId, optionId]) => ({ questionId, optionId })) },

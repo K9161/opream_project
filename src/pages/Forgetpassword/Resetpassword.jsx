@@ -160,7 +160,7 @@ export default function ResetPassword() {
     }
 
     setError('')
-    // TODO: استدعاء API حفظ كلمة المرور الجديدة ثم التوجيه لصفحة الدخول
+    // API: ضع POST تحديث كلمة المرور هنا مع token إعادة التعيين المرسل في الرابط، ثم وجّه المستخدم بعد نجاح الخادم.
     navigate('/login')
   }
 

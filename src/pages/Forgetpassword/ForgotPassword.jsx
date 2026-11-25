@@ -107,7 +107,7 @@ export default function ForgotPassword() {
     }
 
     setError('')
-    // TODO: call the backend to send the reset email here
+    // API: ضع POST طلب إرسال رابط إعادة التعيين هنا؛ لا تكشف ما إذا كان البريد مسجلًا.
     setMessage(t.sent)
   }
 

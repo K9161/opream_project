@@ -115,7 +115,7 @@ export default function Statesuccess() {
     }
 
     setError('')
-    // TODO: استدعاء API إرسال رابط الاستعادة هنا
+    // API: ضع POST إرسال رابط الاستعادة هنا، واعرض رسالة عامة سواء كان البريد مسجلًا أم لا.
     setIsSentModalOpen(true)
   }
 

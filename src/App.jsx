@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import axios from "axios";
 import { jwtDecode } from "jwt-decode";
 import {
   createBrowserRouter,
@@ -26,12 +27,15 @@ import Statesuccess from "./pages/Forgetpassword/Statesuccess";
 import ResetPassword from "./pages/Forgetpassword/Resetpassword";
 import ForgotPassword from "./pages/Forgetpassword/ForgotPassword";
 
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "http://localhost:5000").replace(/\/$/, "");
+
 export default function App() {
   const [userData, setUserData] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
 
   const saveUserData = useCallback(async function saveUserData() {
-    const token = localStorage.getItem("userToken");
+    // API: بعد استعادة الـ token، يمكن استبدال قراءة بيانات المستخدم من JWT/localStorage بطلب GET /api/auth/me.
+    let token = localStorage.getItem("userToken");
 
     if (!token) {
       setUserData(null);
@@ -40,9 +44,23 @@ export default function App() {
     }
 
     try {
-      const decoded = jwtDecode(token);
+      let decoded = jwtDecode(token);
       if (decoded.exp && decoded.exp * 1000 <= Date.now()) {
-        throw new Error("Session expired");
+        const refreshToken = sessionStorage.getItem("uip_refresh_token");
+        if (!refreshToken) throw new Error("Session expired");
+
+        const { data } = await axios.post(`${API_BASE_URL}/api/auth/refresh`, { refreshToken });
+        const refreshedData = data?.data || data;
+        const newAccessToken = refreshedData?.access_token || refreshedData?.accessToken || refreshedData?.token;
+        const newRefreshToken = refreshedData?.refresh_token || refreshedData?.refreshToken;
+        if (!newAccessToken) throw new Error("Refresh response did not include an access token");
+
+        token = newAccessToken;
+        localStorage.setItem("userToken", newAccessToken);
+        sessionStorage.setItem("uip_access_token", newAccessToken);
+        if (newRefreshToken) sessionStorage.setItem("uip_refresh_token", newRefreshToken);
+        decoded = jwtDecode(newAccessToken);
+        if (decoded.exp && decoded.exp * 1000 <= Date.now()) throw new Error("Refreshed session expired");
       }
 
       let profile = decoded;
@@ -73,6 +91,7 @@ export default function App() {
   }, [saveUserData]);
 
   function logOut() {
+    // API: أضف POST logout هنا إذا كان الـ backend يدعم إبطال refresh token؛ التنظيف المحلي وحده لا يبطل الجلسة على الخادم.
     localStorage.removeItem("userToken");
     localStorage.removeItem("opream_user");
     sessionStorage.removeItem("uip_access_token");

@@ -4,6 +4,7 @@ import { useI18n } from "../i18n";
 import DetailModal from "../Component/DetailModal";
 import ConfirmModal from "../Component/ConfirmModal";
 
+// API: هذه أمثلة ثابتة؛ استبدلها بنتيجة GET طلبات الطالب. لا تعتمد على بيانات العرض الثابتة في الإنتاج.
 const APPLICATIONS = [
   {
     id: 1,
@@ -44,6 +45,7 @@ const APPLICATIONS = [
 ];
 
 function readApplications() {
+  // API: استبدل مصدر localStorage بطلب GET /applications (أو مسار الـ backend المعتمد).
   try {
     const saved = JSON.parse(localStorage.getItem("opreamApplications") || "[]");
     return Array.isArray(saved) ? saved : [];
@@ -99,6 +101,7 @@ export default function Applications() {
   const allApplications = [...liveApplications, ...APPLICATIONS].filter((app) => !withdrawnIds.includes(app.id));
 
   function withdrawApplication() {
+    // API: ضع طلب DELETE/withdraw هنا، ثم حدّث القائمة فقط بعد نجاح الخادم في تغيير حالة الطلب.
     if (!withdrawTarget) return;
     const updated = applications.filter((item) => String(item.internshipId) !== String(withdrawTarget.internshipId));
     localStorage.setItem("opreamApplications", JSON.stringify(updated));

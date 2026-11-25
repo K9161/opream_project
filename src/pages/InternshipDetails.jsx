@@ -7,6 +7,7 @@ import {
 import { useI18n } from "../i18n";
 import Notfound from "./Notfound";
 
+// API: استبدل هذا الـ map بطلب GET لتفاصيل الفرصة باستخدام useParams().id؛ الـ map الحالي بيانات تجريبية فقط.
 const OPPORTUNITIES = {
   "1": { title: "title", track: "web", tracks: [{ name: "internshipFrontend", seats: 20 }, { name: "internshipBackend", seats: 23 }] },
   "2": { title: "backendInternship", track: "web", tracks: [{ name: "internshipBackend", seats: 23 }] },

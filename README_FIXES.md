@@ -21,6 +21,7 @@
 ## Backend items still requiring confirmation
 
 - The login request currently targets `POST /api/auth/login` on `VITE_API_BASE_URL`.
+- Login sends `{ account, password, rememberMe }`; expired access tokens are refreshed with `POST /api/auth/refresh` and `{ refreshToken }`. Set `VITE_API_BASE_URL=http://localhost:5000` in `.env` for the supplied local backend. Do not put test credentials in source files or commit them.
 - The backend must return an access token. A refresh token is currently expected by the login screen as well.
 - Exam-taking now requires `GET /api/exams/:id` to return an authorized exam with a server-created attempt and an absolute `attempt.expires_at` deadline. Return question IDs, prompt text, option IDs/labels, and points only; never send correct answers or grading keys. The exam route rejects scheduled, expired, missing, or unauthorized exams.
 - Exam submission now sends `POST /api/exams/:id/submit` with `{ answers: [{ questionId, optionId }] }`. The backend must validate the attempt and official deadline, grade answers privately, persist a single submission, and return the result. Browser countdown/autosubmit is only UX; the server deadline must remain authoritative.

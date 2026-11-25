@@ -3,6 +3,7 @@ import { Building2, CalendarDays, Check, FileUp, KeyRound, Phone, Mail, Save, Sh
 import { useI18n } from "../i18n";
 import ConfirmModal from "./ConfirmModal";
 
+// API: استبدل القيم الافتراضية ببيانات GET ملف الطالب الأكاديمي، ولا تستخدمها كمصدر رسمي للأهلية.
 const DEFAULT_STUDENT = {
   studentId: "STD-2024-91048",
   gpa: 3.94,
@@ -65,6 +66,7 @@ function Field({ label, value, wide = false }) {
 export default function Profile({ userData }) {
   const { t, language, setLanguage } = useI18n();
 
+  // API: اجلب الملف الأكاديمي والتقدم والتفضيلات من الخادم؛ userData هنا بيانات الجلسة/الـ cache فقط.
   const user = userData?.user || userData || {};
   const displayName = user.name || user.username || t("student");
 
@@ -86,6 +88,7 @@ export default function Profile({ userData }) {
   const [newPassword, setNewPassword] = useState("");
 
   function withdrawApplication() {
+    // API: اسحب الطلب من endpoint مخصص، مع رفض السحب إن كانت حالة الطلب لا تسمح بذلك.
     if (withdrawId === null) return;
     try {
       const saved = JSON.parse(localStorage.getItem("opreamApplications") || "[]");
@@ -99,6 +102,7 @@ export default function Profile({ userData }) {
   }
 
   function savePreferences() {
+    // API: احفظ تفضيلات اللغة والتواصل والإشعارات عبر PATCH لملف الطالب بدل localStorage.
     localStorage.setItem("opream_preferences", JSON.stringify({ language, phone, email, notifPrefs, consent, cvName }));
     setSaved(true);
     window.setTimeout(() => setSaved(false), 2500);
@@ -215,6 +219,7 @@ export default function Profile({ userData }) {
             <div className="rounded-xl border border-slate-200 p-3">
               <p className="mb-2 flex items-center gap-2 text-xs font-semibold text-slate-800"><FileUp size={15} className="text-blue-700"/>{t("cvManagement")}</p>
               <p className="mb-2 truncate text-[11px] text-slate-500">{cvName}</p>
+              {/* API: ارفع ملف السيرة الذاتية كـ multipart/form-data إلى endpoint الملفات بدل حفظ الاسم فقط. */}
               <label className="cursor-pointer rounded-lg border border-slate-200 px-3 py-1.5 text-[11px] font-semibold text-blue-700 hover:bg-blue-50">{t("cvUpload")}<input type="file" accept="application/pdf,.pdf" className="hidden" onChange={(e) => e.target.files?.[0] && setCvName(e.target.files[0].name)} /></label>
             </div>
             <div className="rounded-xl border border-slate-200 p-3">

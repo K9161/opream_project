@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { AlertCircle, Code2, MapPin, CalendarDays, Share2, Search } from "lucide-react";
 import { useI18n } from "../i18n";
 
+// API: استبدل البيانات الثابتة بطلب GET لقائمة الفرص، مع إرسال التوكن لجلب الأهلية والفرص المتاحة للمستخدم.
 const INTERNSHIPS = [
   { id: 1, key: "title", shortName: "ITI", organizationKey: "organization", trackKey: "web", locationKey: "cairo", deadline: "June 30, 2026", popularity: 142 },
   { id: 2, key: "backendInternship", shortName: "ITI", organizationKey: "organization", trackKey: "web", locationKey: "cairo", deadline: "November 30, 2024", popularity: 98 },
@@ -20,6 +21,7 @@ function readApplications() {
 }
 
 function readGpa() {
+  // API: المعدل والأهلية يفضّل أن يأتيا من GET ملف الطالب بدل الاعتماد على بيانات localStorage الافتراضية.
   try {
     const saved = JSON.parse(localStorage.getItem("opream_user") || "{}");
     return Number(saved.gpa) || 3.94;

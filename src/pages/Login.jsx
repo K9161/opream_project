@@ -238,16 +238,16 @@ export default function Login({ saveUserData }) {
     return roleRoutes[role] || "/internship";
   }
 
-  // Login API
+  // API متصل بالفعل: POST /api/auth/login. عند تعديل العقد، حدّث هنا أسماء حقول الاعتماد والتوكنات.
   async function postDataToApi() {
     try {
       const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL || "http://localhost:5000").replace(/\/$/, "");
       const { data } = await axios.post(
         `${apiBaseUrl}/api/auth/login`,
         {
-          email: user.email.trim().toLowerCase(),
+          account: user.email.trim().toLowerCase(),
           password: user.password,
-          remember_me: rememberMe,
+          rememberMe
         }
       );
 

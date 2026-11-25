@@ -4,7 +4,7 @@ import { CheckCheck, ChevronRight, CircleHelp, Clock, Lock, Timer } from "lucide
 import { useI18n } from "../i18n";
 import DetailModal from "../Component/DetailModal";
 
-// Static data until the exams API is connected.
+// API: استبدل البيانات الثابتة بطلب GET للاختبارات المسندة للمستخدم، وأعد النتائج من الخادم بدل sessionStorage.
 const EXAMS = [
   {
     id: 1,
@@ -45,6 +45,7 @@ const BADGES = {
 };
 
 function readResult(id) {
+  // API: النتائج الرسمية يجب أن تأتي من GET تفاصيل نتيجة الاختبار، لا من sessionStorage.
   try {
     return JSON.parse(sessionStorage.getItem(`opream_exam_result_${id}`) || "null");
   } catch {

@@ -6,6 +6,7 @@ import DetailModal from "../Component/DetailModal";
 
 const STORAGE_KEY = "opream_notifications";
 
+// API: استبدل الإشعارات التجريبية بطلب GET لإشعارات المستخدم الحالي.
 const NOTIFICATIONS = [
   {
     id: 1,
@@ -62,6 +63,7 @@ export default function Notifications() {
   const allRead = NOTIFICATIONS.every((item) => isRead(item.id));
 
   function persist(ids) {
+    // API: أرسل PATCH لحالة القراءة (أو mark-all-read) بدل حفظها محليًا فقط.
     setReadIds(ids);
     localStorage.setItem(STORAGE_KEY, JSON.stringify(ids));
   }

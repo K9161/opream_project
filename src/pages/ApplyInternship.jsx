@@ -8,6 +8,7 @@ const ACTIVE_SEASON = "Summer 2026";
 const MAX_APPLICATIONS_PER_SEASON = 3;
 
 function readApplications() {
+  // API: استبدل القراءة المحلية بـ GET طلبات الطالب/الموسم، واستخدم النتيجة لحساب الحد والتقديمات السابقة.
   try {
     const saved = JSON.parse(localStorage.getItem("opreamApplications") || "[]");
     return Array.isArray(saved) ? saved : [];
@@ -72,6 +73,7 @@ export default function ApplyInternship() {
   }
 
   function submitApplication() {
+    // API: مكان POST إنشاء طلب التقديم وإرفاق ملف PDF. يجب أن يتحقق الخادم من حد 3 طلبات والموسم ومن التكرار ذريًا.
     const existing = readApplications();
     if (existing.filter(isInActiveSeason).length >= MAX_APPLICATIONS_PER_SEASON) {
       setConfirmOpen(false);
@@ -116,6 +118,7 @@ export default function ApplyInternship() {
       <p className="text-xs font-medium text-slate-500">{applicationsUsed} / {MAX_APPLICATIONS_PER_SEASON} {t("applicationsUsed")} · {ACTIVE_SEASON}</p>
       <Link to={`/internship/${id}`} className="inline-flex items-center gap-2 text-xs font-medium text-slate-500 no-underline hover:text-blue-700"><ArrowLeft size={14} className={isAr ? "rotate-180" : ""}/>{t("backToDetails")}</Link>
 
+      {/* API: حمّل تفاصيل الفرصة المحددة من GET details باستخدام id، بدل النصوص الثابتة هنا. */}
       <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
           <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700"><Laptop size={24}/></span>
@@ -145,6 +148,7 @@ export default function ApplyInternship() {
         </div>
       </div>
 
+      {/* API: اربط هذه البيانات بملف الطالب الحالي من الخادم بدل القيم الأكاديمية الثابتة أدناه. */}
       <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3"><h2 className="flex items-center gap-2 text-sm font-bold text-slate-800"><GraduationCap size={19} className="text-blue-700"/>{t("academicRecord")}</h2><span className="rounded-full bg-teal-100 px-4 py-1.5 text-[10px] font-semibold text-teal-800"><ShieldCheck size={12} className="me-1 inline"/>{t("sisSynced")}</span></div>
         <p className="mb-4 text-xs text-slate-600">{t("retrievedInfo")}</p>
