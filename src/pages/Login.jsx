@@ -272,7 +272,7 @@ export default function Login({ saveUserData, onDevLogin }) {
       // Save tokens
       // Keep userToken for compatibility with the existing app.
       localStorage.setItem("userToken", accessToken);
-      sessionStorage.setItem("uip_access_token", accessToken);
+      sessionStorage.setItem("access_token", accessToken);
       const apiUser = responseData?.user || data?.user;
       if (apiUser && typeof apiUser === "object") {
         localStorage.setItem("opream_user", JSON.stringify(apiUser));
@@ -280,7 +280,7 @@ export default function Login({ saveUserData, onDevLogin }) {
 
       // Remember Me controls the refresh-token lifetime on the backend.
       // Store the refresh token for the current browser session.
-      sessionStorage.setItem("uip_refresh_token", refreshToken);
+      sessionStorage.setItem("refresh_token", refreshToken);
 
       if (rememberMe) {
         localStorage.setItem(
@@ -294,8 +294,8 @@ export default function Login({ saveUserData, onDevLogin }) {
       if (typeof saveUserData !== "function") {
         localStorage.removeItem("userToken");
         localStorage.removeItem("opream_user");
-        sessionStorage.removeItem("uip_access_token");
-        sessionStorage.removeItem("uip_refresh_token");
+        sessionStorage.removeItem("access_token");
+        sessionStorage.removeItem("refresh_token");
 
         setError([
           {
@@ -323,8 +323,8 @@ export default function Login({ saveUserData, onDevLogin }) {
       } else {
         localStorage.removeItem("userToken");
         localStorage.removeItem("opream_user");
-        sessionStorage.removeItem("uip_access_token");
-        sessionStorage.removeItem("uip_refresh_token");
+        sessionStorage.removeItem("access_token");
+        sessionStorage.removeItem("refresh_token");
 
         setError([
           {

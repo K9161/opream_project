@@ -46,7 +46,7 @@ export default function App() {
     try {
       let decoded = jwtDecode(token);
       if (decoded.exp && decoded.exp * 1000 <= Date.now()) {
-        const refreshToken = sessionStorage.getItem("uip_refresh_token");
+        const refreshToken = sessionStorage.getItem("refresh_token");
         if (!refreshToken) throw new Error("Session expired");
 
         const { data } = await axios.post(`${API_BASE_URL}/api/auth/refresh`, { refreshToken });
@@ -57,8 +57,8 @@ export default function App() {
 
         token = newAccessToken;
         localStorage.setItem("userToken", newAccessToken);
-        sessionStorage.setItem("uip_access_token", newAccessToken);
-        if (newRefreshToken) sessionStorage.setItem("uip_refresh_token", newRefreshToken);
+        sessionStorage.setItem("access_token", newAccessToken);
+        if (newRefreshToken) sessionStorage.setItem("refresh_token", newRefreshToken);
         decoded = jwtDecode(newAccessToken);
         if (decoded.exp && decoded.exp * 1000 <= Date.now()) throw new Error("Refreshed session expired");
       }
@@ -77,8 +77,8 @@ export default function App() {
     } catch (error) {
       if (import.meta.env.DEV) console.warn("SESSION ERROR:", error.message);
       localStorage.removeItem("userToken");
-      sessionStorage.removeItem("uip_access_token");
-      sessionStorage.removeItem("uip_refresh_token");
+      sessionStorage.removeItem("access_token");
+      sessionStorage.removeItem("refresh_token");
       localStorage.removeItem("opream_user");
       setUserData(null);
       setAuthLoading(false);
@@ -99,8 +99,8 @@ export default function App() {
     // API: أضف POST logout هنا إذا كان الـ backend يدعم إبطال refresh token؛ التنظيف المحلي وحده لا يبطل الجلسة على الخادم.
     localStorage.removeItem("userToken");
     localStorage.removeItem("opream_user");
-    sessionStorage.removeItem("uip_access_token");
-    sessionStorage.removeItem("uip_refresh_token");
+    sessionStorage.removeItem("access_token");
+    sessionStorage.removeItem("refresh_token");
     setUserData(null);
     window.location.href = "/login";
   }
