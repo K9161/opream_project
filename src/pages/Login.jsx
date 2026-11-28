@@ -16,7 +16,7 @@ import {
 
 import image from "../assets/Logo.png";
 
-export default function Login({ saveUserData }) {
+export default function Login({ saveUserData, onDevLogin }) {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
 
@@ -367,6 +367,14 @@ export default function Login({ saveUserData }) {
     postDataToApi();
   }
 
+  // Temporary local-only bypass for viewing protected pages; never available in production builds.
+  function enterDevelopmentMode() {
+    if (!import.meta.env.DEV || typeof onDevLogin !== "function") return;
+    const developmentUser = { name: "Development Student", role: "student" };
+    onDevLogin(developmentUser);
+    navigate(getSafeReturnUrl() || getDashboardPath(developmentUser), { replace: true });
+  }
+
   return (
     <div
       dir={isArabic ? "rtl" : "ltr"}
@@ -631,6 +639,16 @@ export default function Login({ saveUserData }) {
                   : "Login"}
             </button>
           </form>
+
+          {import.meta.env.DEV && (
+            <button
+              type="button"
+              onClick={enterDevelopmentMode}
+              className="mt-4 w-full rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-900 hover:bg-amber-100"
+            >
+              {isArabic ? "دخول مؤقت للتجربة بدون API" : "Temporary development access (skip API)"}
+            </button>
+          )}
 
           {/* Account Activation */}
           <div className="mt-9 flex items-center gap-3 rounded-2xl border border-teal-100/80 bg-gradient-to-r from-[#f3f5ff] to-[#effaf9] p-5 shadow-sm sm:p-6">

@@ -90,6 +90,11 @@ export default function App() {
     saveUserData();
   }, [saveUserData]);
 
+  const enterDevelopmentSession = useCallback((profile) => {
+    setUserData(profile);
+    setAuthLoading(false);
+  }, []);
+
   function logOut() {
     // API: أضف POST logout هنا إذا كان الـ backend يدعم إبطال refresh token؛ التنظيف المحلي وحده لا يبطل الجلسة على الخادم.
     localStorage.removeItem("userToken");
@@ -103,7 +108,7 @@ export default function App() {
   const router = createBrowserRouter([
     {
       path: "/login",
-      element: <Login saveUserData={saveUserData} />,
+      element: <Login saveUserData={saveUserData} onDevLogin={enterDevelopmentSession} />,
     },
     {
       path: "/forgot-password",
