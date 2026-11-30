@@ -18,9 +18,10 @@ import Internship from "./pages/internship";
 import InternshipDetails from "./pages/InternshipDetails";
 import ApplyInternship from "./pages/ApplyInternship";
 import ExamTaking from "./pages/ExamTaking";
-import Students from "./pages/Students";
-import ImportStudents from "./pages/ImportStudents";
 import Notfound from "./pages/Notfound";
+import { collegeAdminRoutes } from "./pages/CollegeAdmin/routes";
+import VerifyCertificate from "./pages/PublicVerification/VerifyCertificate";
+import { getDashboardPath } from "./utils/roles";
 import "./index.css";
 import { I18nProvider } from "./i18n";
 import Statesuccess from "./pages/Forgetpassword/Statesuccess";
@@ -102,7 +103,7 @@ export default function App() {
     sessionStorage.removeItem("access_token");
     sessionStorage.removeItem("refresh_token");
     setUserData(null);
-    window.location.href = "/login";
+    window.location.assign("/login");
   }
 
   const router = createBrowserRouter([
@@ -123,12 +124,21 @@ export default function App() {
       element: <ResetPassword />,
     },
     {
+      path: "/verify-certificate/:number?",
+      element: <VerifyCertificate />,
+    },
+    collegeAdminRoutes({ userData, loading: authLoading, logOut }),
+    {
       path: "/",
       element: <Layout userData={userData} logOut={logOut} />,
       children: [
         {
           index: true,
-          element: <Navigate to="/internship" replace />,
+          element: (
+            <ProtectedRoute userData={userData} loading={authLoading}>
+              <Navigate to={getDashboardPath(userData)} replace />
+            </ProtectedRoute>
+          ),
         },
         {
           path: "internship",
@@ -196,19 +206,11 @@ export default function App() {
         },
         {
           path: "students",
-          element: (
-            <ProtectedRoute userData={userData} loading={authLoading}>
-              <Students />
-            </ProtectedRoute>
-          ),
+          element: <Navigate to="/college-admin/students" replace />,
         },
         {
           path: "import-students",
-          element: (
-            <ProtectedRoute userData={userData} loading={authLoading}>
-              <ImportStudents />
-            </ProtectedRoute>
-          ),
+          element: <Navigate to="/college-admin/bulk-import" replace />,
         },
         {
           path: "*",

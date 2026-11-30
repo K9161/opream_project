@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 
 import image from "../assets/Logo.png";
+import { getDashboardPath } from "../utils/roles";
 
 export default function Login({ saveUserData, onDevLogin }) {
   const navigate = useNavigate();
@@ -215,29 +216,6 @@ export default function Login({ saveUserData, onDevLogin }) {
     return messages[errorType];
   }
 
-  // Redirect according to user role
-  function getDashboardPath(loggedInUser) {
-    const rawRole =
-      loggedInUser?.user?.role ||
-      loggedInUser?.role ||
-      loggedInUser?.user?.user_type ||
-      loggedInUser?.user_type ||
-      loggedInUser?.user?.userType ||
-      loggedInUser?.userType;
-    const role = String(rawRole || "student").trim().toLowerCase().replace(/[\s-]+/g, "_");
-
-    const roleRoutes = {
-      student: "/internship",
-      admin: "/students",
-      college_admin: "/students",
-      company: "/applications",
-      company_admin: "/applications",
-      mentor: "/exams",
-    };
-
-    return roleRoutes[role] || "/internship";
-  }
-
   // API متصل بالفعل: POST /api/auth/login. عند تعديل العقد، حدّث هنا أسماء حقول الاعتماد والتوكنات.
   async function postDataToApi() {
     try {
@@ -368,9 +346,11 @@ export default function Login({ saveUserData, onDevLogin }) {
   }
 
   // Temporary local-only bypass for viewing protected pages; never available in production builds.
-  function enterDevelopmentMode() {
+  function enterDevelopmentMode(role) {
     if (!import.meta.env.DEV || typeof onDevLogin !== "function") return;
-    const developmentUser = { name: "Development Student", role: "student" };
+    const developmentUser = role === "college_admin"
+      ? { name: "Dr. Abdulrahman Al-Khowaiter", jobTitle: "Dean of Academic Affairs", role }
+      : { name: "Development Student", role: "student" };
     onDevLogin(developmentUser);
     navigate(getSafeReturnUrl() || getDashboardPath(developmentUser), { replace: true });
   }
@@ -643,7 +623,17 @@ export default function Login({ saveUserData, onDevLogin }) {
           {import.meta.env.DEV && (
             <button
               type="button"
-              onClick={enterDevelopmentMode}
+              onClick={() => enterDevelopmentMode("college_admin")}
+              className="mt-4 w-full rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-900 hover:bg-amber-100"
+            >
+              {isArabic ? "دخول مؤقت كمسؤول كلية" : "Temporary College Admin access"}
+            </button>
+          )}
+
+          {import.meta.env.DEV && (
+            <button
+              type="button"
+              onClick={() => enterDevelopmentMode("student")}
               className="mt-4 w-full rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-900 hover:bg-amber-100"
             >
               {isArabic ? "دخول مؤقت للتجربة بدون API" : "Temporary development access (skip API)"}

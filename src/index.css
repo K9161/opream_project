@@ -1,6 +1,24 @@
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
+/* College Admin and certificate verification palette */
+@theme {
+  --color-ca-navy: #00288e;
+  --color-ca-blue: #0058be;
+  --color-ca-ink: #131b2e;
+  --color-ca-muted: #5b6478;
+  --color-ca-line: #e1e5f2;
+  --color-ca-lav: #f2f3ff;
+  --color-ca-lav2: #e4e8fd;
+  --color-ca-teal: #006a61;
+  --color-ca-mint: #99efe5;
+  --color-ca-mint-soft: #e0f3f0;
+  --color-ca-red: #ba1a1a;
+  --color-ca-rose: #ffecea;
+  --color-ca-amber: #8a4b00;
+  --color-ca-cream: #fff1d6;
+}
+
 :root {
   font-family: 'IBM Plex Sans', sans-serif;
   font-synthesis: none;
