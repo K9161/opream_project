@@ -256,7 +256,7 @@ export default function Login({ saveUserData }) {
       if (loggedInUser) {
         navigate(getSafeReturnUrl() || homePathFor(loggedInUser), { replace: true });
       } else {
-        clearSession();
+        clearSession() ;
         setError([
           {
             message: isArabic
